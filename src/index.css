@@ -6,8 +6,3 @@ body {
   font-family: 'Poppins', sans-serif;
 }
 
-/* Smooth scrolling for the entire page */
-html {
-  scroll-behavior: smooth;
-}
-

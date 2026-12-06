@@ -12,6 +12,13 @@ const navItems = [
   { name: 'Contact', to: 'contact' },
 ];
 
+const NAV_SCROLL_PROPS = {
+  smooth: 'easeInOutCubic',
+  offset: -60,
+  isDynamic: true,
+  duration: (distance) => Math.min(850, Math.max(450, Math.abs(distance) * 0.35)),
+};
+
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i) => ({
@@ -87,7 +94,9 @@ function Navbar() {
             animate={{ opacity: 1 }}
             className={`text-3xl font-bold font-['Poppins'] ${isDarkMode ? 'text-blue-600' : 'text-[#00B7FF]'}`}
           >
-            Portfolio
+            <Link to="home" {...NAV_SCROLL_PROPS} className="cursor-pointer">
+              Portfolio
+            </Link>
           </motion.div>
           {/* Hamburger Menu for Mobile */}
           <div className="md:hidden">
@@ -111,7 +120,7 @@ function Navbar() {
                   key={item.name}
                   to={item.to}
                   spy={true}
-                  offset={-100} // Adjust as needed
+                  {...NAV_SCROLL_PROPS}
                   className={`cursor-pointer px-4 py-2 rounded-md text-lg font-medium transition-all duration-300 font-['Poppins'] ${
                     isDarkMode ? 'hover:text-blue-400' : 'text-black hover:text-[#00B7FF]'
                   }`}
@@ -158,9 +167,7 @@ function Navbar() {
                 <Link
                   to={item.to}
                   spy={true}
-                  smooth={true}
-                  offset={-150}
-                  duration={500}
+                  {...NAV_SCROLL_PROPS}
                   onClick={() => setMenuOpen(false)}
                   className={`block py-2 text-lg font-medium transition-all duration-300 font-['Poppins'] ${isDarkMode ? 'hover:text-blue-400' : 'hover:text-[#00B7FF]'}`}
                   activeClass={isDarkMode ? "text-blue-500 font-semibold" : "text-[#00B7FF] font-semibold"}
