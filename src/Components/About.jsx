@@ -56,7 +56,7 @@ function About() {
           <div>
             <h3 className={`text-2xl font-semibold mb-4 ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>Introduction</h3>
             <p className={`text-lg leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-800'}`}>
-              Hello! I'm a passionate Full Stack Developer with experience in building web applications. I began my journey in software development fueled by curiosity and a desire to understand how the internet works. Along the way, I've also developed a strong interest in blockchain technology, where I gained hands-on experience writing smart contracts in Solidity.
+              I'm a full-time Java Backend Developer with 10+ months of experience building REST APIs, JPOS components, and scalable batch and asynchronous processing workflows for fintech credit card billing, reconciliation, and tokenization across 7 bank partners. Having completed my B.E. in Information Technology at Pune Institute of Computer Technology (CGPA: 9.65, 2026), I work hands-on with ISO 8583, Visa Token Service integration, Apache Airflow, AWS Batch, PostgreSQL, and CI/CD, with a strong foundation in OOP, clean code, and Agile/Scrum.
             </p>
           </div>
 
@@ -65,20 +65,28 @@ function About() {
             <h3 className={`text-2xl font-semibold mb-4 ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>Education</h3>
             <ul className="space-y-4">
               <li className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-800'}`}>
-              🎓<span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>Bachelor of Engineering in Information Technology</span> <br />
-                <span className="font-semibold">Pune Institute of Computer Technology</span> <br />
-                <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>2022 - 2026</span> <br />
+                🎓 <span className="font-semibold">Pune Institute of Computer Technology, Pune</span> <br />
+                <span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>B.E. Information Technology | CGPA: 9.65</span> <br />
+                <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>Year of passing: 2026</span> <br />
+                <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                  Relevant Coursework: Data Structures &amp; Algorithms, DBMS, Object-Oriented Programming, Operating Systems
+                </span>
               </li>
               <li className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-800'}`}>
-              🎓<span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>Higher Secondary Education</span> <br />
-                <span className="font-semibold">Rajarshi Shahu Junior Science College, Latur</span> <br />
-                <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>2020 - 2022</span> <br />
+                🎓 <span className="font-semibold">Rajarshi Shahu Junior Science College, Latur</span> <br />
+                <span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>HSC (Science): 74.33%</span> <br />
+                <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>Year of passing: 2022</span>
+              </li>
+              <li className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-800'}`}>
+                🎓 <span className="font-semibold">Pratap Vidya Mandir, Chopda</span> <br />
+                <span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>SSC: 97.60%</span> <br />
+                <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>Year of passing: 2020</span>
               </li>
             </ul>
           </div>
         </motion.div>
 
-        {/* Experience and Quick Facts Section */}
+        {/* Experience and Achievements Section */}
         <motion.div
           variants={sectionVariants}
           className="grid md:grid-cols-2 gap-8"
@@ -88,66 +96,121 @@ function About() {
             <h3 className={`text-2xl font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>Experience</h3>
           </div>
 
-          {/* FPL Technologies (Left Column) */}
+          {/* FPL Technologies (Most Recent) */}
           <motion.div
-            className={`p-6 rounded-2xl h-full transition-all duration-300 border ${isDarkMode ? 'bg-gray-900/40 backdrop-blur-xl border-gray-700/50 shadow-xl hover:border-blue-500/40 hover:shadow-blue-500/10' : 'bg-white/70 backdrop-blur-xl border-gray-200/80 shadow-lg hover:border-blue-400/50 hover:shadow-xl'}`}
-            whileHover={{ scale: 1.02 }}
+            className={`md:col-span-2 p-6 rounded-2xl transition-all duration-300 border ${isDarkMode ? 'bg-gray-900/40 backdrop-blur-xl border-gray-700/50 shadow-xl hover:border-blue-500/40 hover:shadow-blue-500/10' : 'bg-white/70 backdrop-blur-xl border-gray-200/80 shadow-lg hover:border-blue-400/50 hover:shadow-xl'}`}
+            whileHover={{ scale: 1.01 }}
             transition={{ duration: 0.3 }}
           >
-            <h4 className={`text-xl font-semibold mb-3 ${isDarkMode ? '' : 'text-gray-800'}`}>
-              FPL Technologies Pvt. Ltd. | Software Developer
-            </h4>
-            <p className={isDarkMode ? 'text-gray-300' : 'text-gray-700'}>
-              💼 Jan 2026 - Present
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h4 className={`text-xl font-semibold ${isDarkMode ? '' : 'text-gray-800'}`}>
+                FPL Technologies Pvt. Ltd. (OneCard) | Software Engineer
+              </h4>
+              <p className={`text-sm font-medium ${isDarkMode ? 'text-blue-400' : 'text-[#4a8dc9]'}`}>
+                💼 Jan 2026 – Present
+              </p>
+            </div>
+            <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+              Java, JPOS, RESTful APIs, PostgreSQL, Apache Airflow, ISO 8583
             </p>
-            <ul className={`list-disc ml-5 mt-3 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-              <li>Managed the core credit card billing vertical, ensuring accurate, automated, and scalable financial processing.</li>
-              <li>Engineered backend logic for daily interest accruals, monthly statement generation, and dynamic due-date assignments.</li>
-              <li>Built and orchestrated automated financial data pipelines and batch processes using AWS and Apache Airflow.</li>
-              <li>Integrated OpenSearch for operational logging and Apache Superset for monitoring critical billing metrics.</li>
-              <li>Ensured high system reliability through rigorous testing, utilizing GitLab for version control and Taiga for agile project tracking.</li>
+
+            <div className="space-y-5">
+              <div>
+                <h5 className={`font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                  MAP Project: NFC Mobile Payments &amp; Tokenization{' '}
+                  <span className={`font-normal text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                    | Visa Token Service (VTS), Temporal.io, REST APIs
+                  </span>
+                </h5>
+                <ul className={`list-disc ml-5 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <li>Contributed to the Visa Token Service (VTS) integration for NFC tap-to-pay mobile payments, working on token provisioning, replenishment, and repersonalization workflows using Visa Digital Enablement APIs.</li>
+                  <li>Implemented fault-tolerant asynchronous workflows with Temporal.io to process Visa-initiated token events, using configurable retry policies and exponential backoff for reliable token status notifications.</li>
+                  <li>Built RESTful APIs for card enrollment and token management, integrated with internal notification services to trigger push notifications for key replenishment and token repersonalization requests.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h5 className={`font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                  Core Billing &amp; Reconciliation{' '}
+                  <span className={`font-normal text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                    | Java, PostgreSQL, Batch Jobs, PDF Generation
+                  </span>
+                </h5>
+                <ul className={`list-disc ml-5 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <li>Implemented the Settlement-in-Progress (SIP) completion workflow handling state transitions from acceptance to completion, with idempotency guards, policy trigger configuration, and multi-day EOD batch processing with historical state lookups.</li>
+                  <li>Built a bank write-off reconciliation service validating amount breakups (principal, interest, fees, taxes), with null-safe parsing and automated total calculation.</li>
+                  <li>Enhanced the PDF statement generation pipeline with type-based rendering, dynamic interest rate display, multi-bank branding (logos/footers), and conditional FPL address rendering.</li>
+                  <li>Implemented IGST handling for billing interest posting and contributed to batch job infrastructure for bill-day migration affecting 500K+ cardholder records.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h5 className={`font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                  Airflow &amp; AWS Batch Processing{' '}
+                  <span className={`font-normal text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                    | Apache Airflow, AWS Batch, Fargate, Multithreading
+                  </span>
+                </h5>
+                <ul className={`list-disc ml-5 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <li>Developed and deployed an Apache Airflow DAG orchestrating AWS Batch jobs on Fargate for mass bill-day migration of credit card billing cycles across 7 bank partners.</li>
+                  <li>Built the underlying bulk migration REST API with configurable batch sizes and multithreaded execution to process millions of cardholder records.</li>
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Nikhil Motors */}
+          <motion.div
+            className={`md:col-span-2 p-6 rounded-2xl transition-all duration-300 border ${isDarkMode ? 'bg-gray-900/40 backdrop-blur-xl border-gray-700/50 shadow-xl hover:border-blue-500/40 hover:shadow-blue-500/10' : 'bg-white/70 backdrop-blur-xl border-gray-200/80 shadow-lg hover:border-blue-400/50 hover:shadow-xl'}`}
+            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h4 className={`text-xl font-semibold ${isDarkMode ? '' : 'text-gray-800'}`}>
+                Nikhil Motors | SDE Intern (Full Stack Developer)
+              </h4>
+              <p className={`text-sm font-medium ${isDarkMode ? 'text-blue-400' : 'text-[#4a8dc9]'}`}>
+                💼 Aug 2024 – Oct 2024
+              </p>
+            </div>
+            <p className={`text-sm mb-3 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+              React, Node.js, PostgreSQL, AWS (S3, EC2)
+            </p>
+            <ul className={`list-disc ml-5 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+              <li>Engineered a scalable automotive marketplace using React.js and Node.js with search and filter by fuel, vehicle type, and keywords, improving search efficiency by 60%.</li>
+              <li>Created role-based dashboards: Admin (full access), Employee (manage cars &amp; drivers), Driver (add maintenance &amp; upload images).</li>
             </ul>
           </motion.div>
 
-          {/* Nikhil Motors (Right Column) */}
-          <motion.div
-            className={`p-6 rounded-2xl h-full transition-all duration-300 border ${isDarkMode ? 'bg-gray-900/40 backdrop-blur-xl border-gray-700/50 shadow-xl hover:border-blue-500/40 hover:shadow-blue-500/10' : 'bg-white/70 backdrop-blur-xl border-gray-200/80 shadow-lg hover:border-blue-400/50 hover:shadow-xl'}`}
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.3 }}
-          >
-            <h4 className={`text-xl font-semibold mb-3 ${isDarkMode ? '' : 'text-gray-800'}`}>
-              {isDarkMode ? 'SDE Intern at Nikhil Motors' : 'Freelance Intern at Nikhil Motors'}
-            </h4>
-            <p className={isDarkMode ? 'text-gray-300' : 'text-gray-700'}>
-              💼 August 2024 - October 2024 <br />
-              As a Full Stack Developer, I contributed to a web app to boost user engagement and expand the store's reach. Key contributions:
-            </p>
-            <ul className={`list-disc ml-5 mt-3 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-              <li>Built dynamic, responsive UI for vehicle browsing, filtering, and inquiries.</li>
-              <li>Implemented role-based dashboards with authentication and authorization.</li>
-              <li>Integrated real-time inventory updates for vehicle and maintenance status.</li>
-              <li>Deployed the full application using AWS S3 and EC2.</li>
-            </ul>
-          </motion.div>
-
-          {/* Quick Facts Section (Left Column) */}
-          <div className="md:col-span-1 mt-4">
-            <h3 className={`text-2xl font-semibold mb-4 ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>Quick Facts</h3>
+          {/* Achievements Section */}
+          <div className="md:col-span-2 mt-4">
+            <h3 className={`text-2xl font-semibold mb-4 ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>Achievements</h3>
             <motion.div
-              className={`p-6 rounded-2xl h-full transition-all duration-300 border ${isDarkMode ? 'bg-gray-900/40 backdrop-blur-xl border-gray-700/50 shadow-xl hover:border-blue-500/40 hover:shadow-blue-500/10' : 'bg-white/70 backdrop-blur-xl border-gray-200/80 shadow-lg hover:border-blue-400/50 hover:shadow-xl'}`}
-              whileHover={{ scale: 1.02 }}
+              className={`p-6 rounded-2xl transition-all duration-300 border ${isDarkMode ? 'bg-gray-900/40 backdrop-blur-xl border-gray-700/50 shadow-xl hover:border-blue-500/40 hover:shadow-blue-500/10' : 'bg-white/70 backdrop-blur-xl border-gray-200/80 shadow-lg hover:border-blue-400/50 hover:shadow-xl'}`}
+              whileHover={{ scale: 1.01 }}
               transition={{ duration: 0.3 }}
             >
-              <ul className={`list-disc ml-5 mt-3 space-y-8 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-                <li>📝 Co-authored and published a research paper on <p className='inline font-semibold'> Blockchain-based Authentication for Genuine Goods</p> in <p className='inline font-semibold'> IEEE ICBDS Conference. </p></li>
-                <li>🎮 Hobbies : <br /> Playing Chess, Coding and Geopolitics.</li>
-                <li><p>🌐 Find me on coding platforms : </p><br />
-                  <div className='inline lg:p-8'>
-                    <a href="https://leetcode.com/u/amolpatilamp555/" target='_blank' rel="noopener noreferrer" className={`${isDarkMode ? 'text-blue-400 hover:text-blue-500' : 'text-blue-600 hover:font-medium'} lg:ml-12`}><ExternalLink className="w-4 h-4 inline" />  LeetCode</a>
-                  </div>
-                  <div className='inline lg:p-8 p-4'>
-                    <a href="https://www.codechef.com/users/amolpatilamp55" target='_blank' rel="noopener noreferrer" className={`${isDarkMode ? 'text-blue-400 hover:text-blue-500' : 'text-blue-600 hover:font-medium'}`}><ExternalLink className="w-4 h-4 inline" /> CodeChef</a>
-                  </div>
+              <ul className={`list-disc ml-5 space-y-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                <li>
+                  Co-authored a research paper on <span className="font-semibold">blockchain-based authentication for genuine goods</span> (Solidity, React), accepted for publication at <span className="font-semibold">IEEE ICBDS 2024</span>.{' '}
+                  <a
+                    href="https://ieeexplore.ieee.org/document/10837550"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 font-medium hover:underline ${isDarkMode ? 'text-blue-400 hover:text-blue-300' : 'text-[#4a8dc9] hover:text-blue-600'}`}
+                  >
+                    <ExternalLink className="w-4 h-4 inline" aria-hidden="true" />
+                    <span>View Paper</span>
+                  </a>
+                </li>
+                <li>
+                  Graduated from the <span className="font-semibold">Citi Bridge Program 2025</span> as one of the top 25 students, completing a 5-day program including an intensive 24-hour hackathon.
+                </li>
+                <li>
+                  Winner of <span className="font-semibold">NICE CoDay Hackathon 2024</span> for solving an EV charging optimization challenge.
+                </li>
+                <li>
+                  <span className="font-semibold">Tech Head at PICT&apos;s Coders&apos; League (PCL)</span>: Led initiatives to improve programming skills and organize coding events.
                 </li>
               </ul>
             </motion.div>

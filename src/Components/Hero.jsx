@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, X, Download } from 'lucide-react';
+import { Github, Linkedin, Mail, Code2, X, Download } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 function Hero() {
@@ -19,10 +19,9 @@ function Hero() {
           <h1 className={`text-4xl md:text-6xl font-bold ${isDarkMode ? '' : 'text-gray-800'}`}>
             Hi, I'm <span className={`${isDarkMode ? 'text-blue-500' : 'text-[#4a8dc9]'} lg:block md:block`}>Amol Patil</span>
           </h1>
-          <h2 className={`text-2xl md:text-3xl ${isDarkMode ? 'text-gray-300' : 'text-gray-900'}`}>Full Stack Developer</h2>
+          <h2 className={`text-2xl md:text-3xl ${isDarkMode ? 'text-gray-300' : 'text-gray-900'}`}>Java Backend Developer</h2>
           <p className={`max-w-lg text-lg ${isDarkMode ? 'text-gray-400' : 'text-gray-700'}`}>
-            I build exceptional and scalable web applications with modern technologies.
-            Let's work together to bring your ideas to life.
+            I build reliable backend systems for fintech, from payments and billing to large-scale batch processing. I care about clean code, fault-tolerant design, and turning complex problems into simple, dependable software.
           </p>
           <div className="flex space-x-4">
             <motion.a
@@ -31,22 +30,39 @@ function Hero() {
               href="https://github.com/AMOL29102"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
             >
               <Github className={`w-6 h-6 transition-colors ${isDarkMode ? 'hover:text-blue-500' : 'text-gray-800 hover:text-[#4a8dc9]'}`} />
             </motion.a>
             <motion.a
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              href="https://www.linkedin.com/in/amol-patil-53389325a/"
+              href="https://www.linkedin.com/in/amolpatil1"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
             >
               <Linkedin className={`w-6 h-6 transition-colors ${isDarkMode ? 'hover:text-blue-500' : 'text-gray-800 hover:text-[#4a8dc9]'}`} />
             </motion.a>
             <motion.a
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
+              href="https://leetcode.com/u/amolpatilamp555"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode"
+              title="LeetCode"
+            >
+              <Code2 className={`w-6 h-6 transition-colors ${isDarkMode ? 'hover:text-blue-500' : 'text-gray-800 hover:text-[#4a8dc9]'}`} />
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
               href="mailto:amolpatilap2910@gmail.com"
+              aria-label="Email"
+              title="Email"
             >
               <Mail className={`w-6 h-6 transition-colors ${isDarkMode ? 'hover:text-blue-500' : 'text-gray-800 hover:text-[#4a8dc9]'}`} />
             </motion.a>
@@ -84,7 +100,7 @@ function Hero() {
             >
               <img
                 src="/images/banner_photo2.jpg"
-                alt="Profile"
+                alt="Amol Patil"
                 className={`rounded-full w-full h-full object-cover border-4 shadow-lg ${isDarkMode ? 'border-blue-500' : 'border-[#4a8dc9]'}`}
               />
             </motion.div>
@@ -148,6 +164,7 @@ function Hero() {
                   {/* Close Button */}
                   <button
                     onClick={() => setIsResumeOpen(false)}
+                    aria-label="Close resume preview"
                     className={`p-2 rounded-xl border transition-all duration-200 ${
                       isDarkMode 
                         ? 'border-gray-700 hover:bg-gray-800 text-gray-400 hover:text-white' 

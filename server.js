@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 
 // Load environment variables
-dotenv.config();
+dotenv.config({ override: true });
 
 const app = express();
 const port = process.env.SERVER_PORT || 5005;
@@ -35,6 +35,9 @@ app.get('/api/health', (req, res) => {
 
 // Contact endpoint
 app.post('/api/contact', async (req, res) => {
+  // Reload .env in case credentials were updated while the server was running
+  dotenv.config({ override: true });
+
   const { name, email, message } = req.body;
 
   // Basic validation
@@ -42,13 +45,24 @@ app.post('/api/contact', async (req, res) => {
     return res.status(400).json({ success: false, error: 'Please fill in all fields (name, email, message).' });
   }
 
+  const emailUser = process.env.EMAIL_USER?.trim();
+  const emailPass = process.env.EMAIL_PASS?.trim();
+
+  if (!emailUser || !emailPass) {
+    console.error('Contact Error: EMAIL_USER or EMAIL_PASS is missing in .env');
+    return res.status(500).json({
+      success: false,
+      error: 'Email service is not configured. Set EMAIL_USER and EMAIL_PASS in .env and restart the server.',
+    });
+  }
+
   try {
     // Create Nodemailer transporter
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
+        user: emailUser,
+        pass: emailPass,
       },
     });
 
@@ -57,8 +71,8 @@ app.post('/api/contact', async (req, res) => {
 
     // Mail options
     const mailOptions = {
-      from: `"${name}" <${process.env.EMAIL_USER}>`, // Send it from the authorized account
-      to: process.env.EMAIL_USER, // To the developer's email
+      from: `"${name}" <${emailUser}>`, // Send it from the authorized account
+      to: emailUser, // To the developer's email
       replyTo: email, // Reply-to should be the sender's email
       subject: `Portfolio Contact: Message from ${name}`,
       text: `You have received a new contact submission from your portfolio website.\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,

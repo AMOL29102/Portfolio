@@ -1,23 +1,75 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import {
+  Code2,
+  Database,
+  Server,
+  Workflow,
+  Cpu,
+  Terminal,
+  Box,
+  Globe,
+  Layers,
+  ShieldCheck,
+  Network,
+  Repeat,
+  Github,
+  Radio,
+} from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
-const skills = [
-  { name: 'HTML', icon: '/images/html.png' },
-  { name: 'CSS', icon: '/images/css.png' },
-  { name: 'JavaScript', icon: '/images/javascript.png' },
-  { name: 'React', icon: '/images/react.png' },
-  { name: 'Node.js', icon: '/images/node.png' },
-  { name: 'Express', icon: '/images/express.png' },
-  { name: 'Tailwind', icon: '/images/tailwind.png' },
-  { name: 'MongoDB', icon: '/images/mongodb.png' },
-  { name: 'PostgreSQL', icon: '/images/pg.png' },
-  { name: 'Git', icon: '/images/git.png' },
-  { name: 'Solidity', icon: '/images/solidity.png' },
-  { name: 'Figma', icon: '/images/figma.png' },
-  { name: 'AWS', icon: '/images/aws.png' },
-  { name: 'Postman', icon: '/images/postman.png' },
+const skillGroups = [
+  {
+    category: 'Languages',
+    skills: [
+      { name: 'C++', LucideIcon: Code2 },
+      { name: 'Java', LucideIcon: Code2 },
+      { name: 'SQL', LucideIcon: Database },
+      { name: 'HTML5', icon: '/images/html.png' },
+      { name: 'CSS', icon: '/images/css.png' },
+      { name: 'JavaScript', icon: '/images/javascript.png' },
+    ],
+  },
+  {
+    category: 'Frameworks & Libraries',
+    skills: [
+      { name: 'Spring Boot', LucideIcon: Server },
+      { name: 'JPOS', LucideIcon: Cpu },
+      { name: 'Apache Airflow', LucideIcon: Workflow },
+      { name: 'Solidity', icon: '/images/solidity.png' },
+      { name: 'React.js', icon: '/images/react.png' },
+      { name: 'Node', icon: '/images/node.png' },
+      { name: 'Express', icon: '/images/express.png' },
+    ],
+  },
+  {
+    category: 'Database & Cloud',
+    skills: [
+      { name: 'MySQL', LucideIcon: Database },
+      { name: 'PostgreSQL', icon: '/images/pg.png' },
+      { name: 'MongoDB', icon: '/images/mongodb.png' },
+      { name: 'Redis', LucideIcon: Layers },
+      { name: 'AWS (EC2, S3, IAM, CloudWatch, AWS Batch)', icon: '/images/aws.png' },
+    ],
+  },
+  {
+    category: 'Tools & Practices',
+    skills: [
+      { name: 'Git', icon: '/images/git.png' },
+      { name: 'GitHub', LucideIcon: Github },
+      { name: 'Postman', icon: '/images/postman.png' },
+      { name: 'Docker', LucideIcon: Box },
+      { name: 'Shell Scripting', LucideIcon: Terminal },
+      { name: 'REST APIs', LucideIcon: Globe },
+      { name: 'Batch Processing', LucideIcon: Workflow },
+      { name: 'Kafka', LucideIcon: Radio },
+      { name: 'Multithreading', LucideIcon: Cpu },
+      { name: 'Idempotency', LucideIcon: ShieldCheck },
+      { name: 'System Design', LucideIcon: Network },
+      { name: 'Agile/Scrum', LucideIcon: Repeat },
+    ],
+  },
 ];
 
 function Skills() {
@@ -33,7 +85,7 @@ function Skills() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
+        staggerChildren: 0.08,
         duration: 0.4,
       },
     },
@@ -61,28 +113,49 @@ function Skills() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="grid grid-cols-2 md:grid-cols-7 gap-8"
+          className="space-y-12"
         >
-          {skills.map((skill) => (
-            <motion.div
-              key={skill.name}
-              variants={itemVariants}
-              whileHover={{ scale: 1.1 }}
-              className="flex flex-col items-center"
-            >
-              <div className={`relative w-32 h-32 rounded-[20%] flex items-center justify-center text-4xl mb-4 transition-all ${
-                isDarkMode 
-                  ? 'bg-gray-800 bg-opacity-50 border-2 border-blue-500 shadow-lg hover:shadow-blue-500/50' 
-                  : 'bg-gray-100 bg-opacity-50 border-2 border-[#8fb6d6] shadow-md hover:shadow-lg hover:border-[#6c9ac6]'
-              }`}>
-                <img
-                  src={skill.icon}
-                  alt={`${skill.name} icon`}
-                  className="w-16 h-16 object-contain"
-                />
+          {skillGroups.map((group) => (
+            <div key={group.category}>
+              <h3 className={`text-2xl font-semibold mb-6 ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>
+                {group.category}
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-8">
+                {group.skills.map((skill) => {
+                  const IconComponent = skill.LucideIcon;
+                  return (
+                    <motion.div
+                      key={skill.name}
+                      variants={itemVariants}
+                      whileHover={{ scale: 1.1 }}
+                      className="flex flex-col items-center"
+                    >
+                      <div className={`relative w-32 h-32 rounded-[20%] flex items-center justify-center text-4xl mb-4 transition-all ${
+                        isDarkMode 
+                          ? 'bg-gray-800 bg-opacity-50 border-2 border-blue-500 shadow-lg hover:shadow-blue-500/50' 
+                          : 'bg-gray-100 bg-opacity-50 border-2 border-[#8fb6d6] shadow-md hover:shadow-lg hover:border-[#6c9ac6]'
+                      }`}>
+                        {skill.icon ? (
+                          <img
+                            src={skill.icon}
+                            alt={`${skill.name} icon`}
+                            className="w-16 h-16 object-contain"
+                          />
+                        ) : (
+                          <IconComponent
+                            aria-hidden="true"
+                            className={`w-14 h-14 ${isDarkMode ? 'text-blue-400' : 'text-[#4a8dc9]'}`}
+                          />
+                        )}
+                      </div>
+                      <span className={`text-base md:text-lg font-medium text-center ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+                        {skill.name}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
-              <span className={`text-lg font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{skill.name}</span>
-            </motion.div>
+            </div>
           ))}
         </motion.div>
       </div>

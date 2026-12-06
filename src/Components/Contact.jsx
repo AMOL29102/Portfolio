@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Github, Linkedin, Mail, Code2, Globe, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 function Contact() {
@@ -161,8 +161,36 @@ function Contact() {
                     </div>
                     <div>
                       <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>My LinkedIn</p>
-                      <a href="https://www.linkedin.com/in/amol-patil-53389325a/" target="_blank" rel="noopener noreferrer" className={`font-medium hover:underline transition-colors ${isDarkMode ? 'text-blue-400 hover:text-blue-300' : 'text-[#4a8dc9] hover:text-blue-600'}`}>
-                        linkedin.com/in/amol-patil-53389325a
+                      <a href="https://www.linkedin.com/in/amolpatil1" target="_blank" rel="noopener noreferrer" className={`font-medium hover:underline transition-colors ${isDarkMode ? 'text-blue-400 hover:text-blue-300' : 'text-[#4a8dc9] hover:text-blue-600'}`}>
+                        linkedin.com/in/amolpatil1
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-4">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                      isDarkMode ? 'bg-blue-500/10 text-blue-400' : 'bg-[#4a8dc9]/10 text-[#4a8dc9]'
+                    }`}>
+                      <Code2 className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>My LeetCode</p>
+                      <a href="https://leetcode.com/u/amolpatilamp555" target="_blank" rel="noopener noreferrer" className={`font-medium hover:underline transition-colors ${isDarkMode ? 'text-blue-400 hover:text-blue-300' : 'text-[#4a8dc9] hover:text-blue-600'}`}>
+                        leetcode.com/u/amolpatilamp555
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-4">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                      isDarkMode ? 'bg-blue-500/10 text-blue-400' : 'bg-[#4a8dc9]/10 text-[#4a8dc9]'
+                    }`}>
+                      <Globe className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>Portfolio</p>
+                      <a href="https://patilamol.vercel.app" target="_blank" rel="noopener noreferrer" className={`font-medium hover:underline transition-colors ${isDarkMode ? 'text-blue-400 hover:text-blue-300' : 'text-[#4a8dc9] hover:text-blue-600'}`}>
+                        patilamol.vercel.app
                       </a>
                     </div>
                   </div>
